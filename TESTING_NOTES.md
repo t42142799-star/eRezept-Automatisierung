@@ -1,8 +1,6 @@
 # Testing Notes - Version 2
 
-## Download Package
-
-The updated test package is available at:
+## Download is available at:
 **http://localhost:8080/erezept-test-package-v2.zip**
 
 ## What Was Fixed
@@ -11,7 +9,9 @@ The updated test package is available at:
 
 **Before**: Script extracted "Tobias Frank (15.01.2026)" - the doctor's name
 **After**: Script now correctly extracts patient names like "Reinhold Hartje (14.12.1936)"
+ Package
 
+The updated test package
 The fix ensures the regex only looks at the patient section of the e-prescription, not the doctor section.
 
 ## Testing Instructions
