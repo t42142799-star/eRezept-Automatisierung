@@ -65,19 +65,30 @@ tools\downloads\tesseract-installer.exe
 ### 3. German language data for Tesseract
 **IMPORTANT**: Without this file, Tesseract cannot recognize German text!
 
+This package expects the data under the local tool installation, typically:
+
+- `tools\tesseract\tessdata\deu.traineddata`
+- or, if Tesseract was installed in the default Windows path: `C:\Program Files\Tesseract-OCR\tessdata\deu.traineddata`
+
 **Option 1 - Copy from package (fastest method):**
 ```powershell
-Copy-Item "tools\downloads\deu.traineddata" "C:\Program Files\Tesseract-OCR\tessdata\deu.traineddata"
+Copy-Item ".\tools\downloads\deu.traineddata" ".\tools\tesseract\tessdata\deu.traineddata"
 ```
 
-**Option 2 - Download from GitHub:**
+**Option 2 - Download from GitHub to the package-local Tesseract data folder:**
+```powershell
+New-Item -ItemType Directory -Force ".\tools\tesseract\tessdata" | Out-Null
+Invoke-WebRequest -Uri "https://github.com/tesseract-ocr/tessdata/raw/main/deu.traineddata" -OutFile ".\tools\tesseract\tessdata\deu.traineddata"
+```
+
+**Option 3 - Install in the standard Windows path:**
 ```powershell
 Invoke-WebRequest -Uri "https://github.com/tesseract-ocr/tessdata/raw/main/deu.traineddata" -OutFile "C:\Program Files\Tesseract-OCR\tessdata\deu.traineddata"
 ```
 
 **Check:**
 ```powershell
-Test-Path "C:\Program Files\Tesseract-OCR\tessdata\deu.traineddata"
+Test-Path ".\tools\tesseract\tessdata\deu.traineddata"
 # Should return "True"
 ```
 

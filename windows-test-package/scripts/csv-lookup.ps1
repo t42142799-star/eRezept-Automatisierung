@@ -1,7 +1,8 @@
 # CSV-Lookup Modul für eRezept-Automatisierung
 # Sucht Apotheken und KIM-Adressen in CSV-Dateien
 
-# Cache für Performance
+# Cache für Performanceuordnung
+OC
 $script:PatientCache = @{}
 $script:KIMCache = @{}
 $script:CacheTimestamp = $null
